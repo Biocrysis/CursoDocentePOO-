@@ -10,6 +10,15 @@ public class Empleado extends Persona{
     private double sueldoTotalNeto;
     private int horasTrabajadas;
     private Boolean llegoTarde;
+    private String tipo;
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
 
     public Empleado() {
     }

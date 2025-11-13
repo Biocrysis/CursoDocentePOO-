@@ -1,6 +1,7 @@
 package com.uriel.controllers;
 
 import com.uriel.objetos.Empleado;
+import com.uriel.servicios.GuardarArchivoJson;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -46,5 +47,13 @@ public class MostrarInformacionController {
         List<Empleado> listaDeEmpleados = AgregarEmpleadoController.getListaDeEmpleados();
         ObservableList<Empleado> empleadoObservableList = FXCollections.observableArrayList(listaDeEmpleados);
         tablaMostrarEmpleado.setItems(empleadoObservableList);
+    }
+
+    @FXML
+    public void btnClickCargar(ActionEvent actionEvent) {
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        GuardarArchivoJson  guardarArchivoJson = new GuardarArchivoJson();
+        List<Empleado> listaCargadaDeEmpleado = (List<Empleado>) guardarArchivoJson.cargarJson( stage);
+        AgregarEmpleadoController.setListaDeEmpleados(listaCargadaDeEmpleado);
     }
 }

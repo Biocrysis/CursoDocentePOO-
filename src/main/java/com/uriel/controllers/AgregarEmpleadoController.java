@@ -1,6 +1,8 @@
 package com.uriel.controllers;
 
 import com.uriel.objetos.Empleado;
+import com.uriel.objetos.Jefe;
+import com.uriel.servicios.GuardarArchivoJson;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -55,18 +57,27 @@ public class AgregarEmpleadoController {
 
     public void clickGuardarEmpleado(ActionEvent actionEvent) {
 
-        Empleado empleado = new Empleado();
+        Empleado empleado = new Jefe();
         empleado.setNombre(inputNombreGuardar.getText());
         empleado.setSalarioBase(Double.parseDouble(inputSalarioBaseGuardar.getText()));
         empleado.setDescuentoTotal(Double.parseDouble(inputDescuentoTotalGuardar.getText()));
         empleado.setBonoTotal(Double.parseDouble(inputBonoTotalGuardar.getText()));
         empleado.setHorasTrabajadas(Integer.parseInt(inputHorasGuardar.getText()));
+        empleado.setLlegoTarde(chkSiTarde.isSelected());
         listaDeEmpleados.add(empleado);
 
         for (Empleado empleado1 : listaDeEmpleados) {
             System.out.println(empleado1);
         }
 
+
+    }
+
+    @FXML
+    public void clickGuardarTodosLosEmpleados(ActionEvent actionEvent) {
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        GuardarArchivoJson guardarArchivoJson = new GuardarArchivoJson();
+        guardarArchivoJson.guardarJson(listaDeEmpleados, stage);
 
     }
 }

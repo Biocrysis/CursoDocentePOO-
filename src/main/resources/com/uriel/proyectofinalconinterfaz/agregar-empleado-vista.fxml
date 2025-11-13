@@ -4,6 +4,9 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
@@ -15,6 +18,21 @@
             <AnchorPane prefHeight="124.0" prefWidth="817.0" BorderPane.alignment="CENTER">
                <children>
                   <Button fx:id="btnRegresarMenuAgregar" layoutX="587.0" layoutY="64.0" mnemonicParsing="false" onAction="#btnClickRegresarMenuPrincipal" prefHeight="38.0" prefWidth="208.0" text="Regresar al menu principal" />
+                  <Button fx:id="btnGuardarTodosEmpleados" layoutX="39.0" layoutY="37.0" mnemonicParsing="false" onAction="#clickGuardarTodosLosEmpleados" style="-fx-background-color: green;" text="respaldar empleados" textFill="WHITE">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                     <effect>
+                        <DropShadow />
+                     </effect>
+                     <graphic>
+                        <ImageView fitHeight="50.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../imagenes/save-file.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
                </children>
             </AnchorPane>
          </bottom>
